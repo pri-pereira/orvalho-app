@@ -1,42 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    /* Fundo bege/creme clarinho como a referência */
-    @apply bg-[#f0eee9] text-zinc-800 antialiased selection:bg-purple-200 overflow-x-hidden;
+    @apply antialiased text-[#f0f9ff] selection:bg-emerald-900/60;
+    font-family: 'Inter', sans-serif;
+    /* Gradiente de fundo: Verde Floresta → Azul Noite */
+    background: linear-gradient(145deg, #022c22 0%, #064e3b 35%, #0a2a3f 70%, #0c1930 100%);
+    min-height: 100vh;
   }
 }
 
 @layer utilities {
-  /* Painel de Vidro Base (Containers grandes) */
-  .glass-panel {
-    @apply bg-white/40 backdrop-blur-xl border border-white/60 shadow-[0_12px_40px_rgba(0,0,0,0.05)];
+
+  /* ── Gota Background (blob animado) ──── */
+  .drop-blob {
+    @apply absolute rounded-full pointer-events-none -z-10;
+    filter: blur(80px);
   }
 
-  /* Input Cavado (Inner Shadow simulando buraco no vidro) */
-  .glass-input {
-    @apply bg-white/30 backdrop-blur-md border border-white/50 shadow-[inset_0_3px_6px_rgba(0,0,0,0.04),_0_1px_2px_rgba(255,255,255,0.9)] placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-purple-400/50;
+  /* ── Painel de Vidro Fosco (Glassmorphism Verde) ─── */
+  .glass-orvalho {
+    background: rgba(6, 78, 59, 0.15);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(220, 252, 231, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(240, 249, 255, 0.08),
+      0 20px 60px rgba(0, 0, 0, 0.3);
   }
 
-  /* Botão de Vidro Neutro (Branco translúcido) */
-  .glass-button {
-    @apply bg-white/50 backdrop-blur-lg border border-white/80 shadow-[inset_0_2px_3px_rgba(255,255,255,0.9),_0_8px_16px_rgba(0,0,0,0.06)] hover:bg-white/70 hover:shadow-[inset_0_2px_3px_rgba(255,255,255,0.9),_0_12px_20px_rgba(0,0,0,0.08)] active:translate-y-[2px] active:shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),_0_4px_8px_rgba(0,0,0,0.05)] transition-all duration-300 font-medium text-zinc-700;
+  /* ── Input Cavado (como chão úmido) ──── */
+  .glass-input-orvalho {
+    background: rgba(6, 78, 59, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(220, 252, 231, 0.15);
+    box-shadow:
+      inset 0 3px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 2px rgba(0, 0, 0, 0.15);
+    color: #f0f9ff;
+    transition: all 0.3s ease;
   }
 
-  /* Botão de Vidro Roxo Neon */
-  .glass-button-purple {
-    @apply bg-purple-500/20 backdrop-blur-xl border border-purple-200/50 shadow-[inset_0_2px_4px_rgba(255,255,255,0.5),_0_10px_25px_rgba(168,85,247,0.3)] text-purple-700 hover:bg-purple-500/30 hover:shadow-[inset_0_2px_4px_rgba(255,255,255,0.6),_0_14px_30px_rgba(168,85,247,0.4)] active:translate-y-[2px] active:shadow-[inset_0_1px_2px_rgba(255,255,255,0.4),_0_5px_10px_rgba(168,85,247,0.2)] transition-all duration-300 font-semibold;
+  .glass-input-orvalho::placeholder {
+    color: rgba(220, 252, 231, 0.35);
   }
 
-  /* Botão de Vidro Ciano/Teal Neon */
-  .glass-button-teal {
-    @apply bg-teal-400/20 backdrop-blur-xl border border-teal-200/60 shadow-[inset_0_2px_4px_rgba(255,255,255,0.7),_0_10px_25px_rgba(45,212,191,0.25)] text-teal-800 hover:bg-teal-400/30 hover:shadow-[inset_0_2px_4px_rgba(255,255,255,0.8),_0_14px_30px_rgba(45,212,191,0.35)] active:translate-y-[2px] active:shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),_0_5px_10px_rgba(45,212,191,0.2)] transition-all duration-300 font-semibold;
+  .glass-input-orvalho:focus {
+    outline: none;
+    border-color: rgba(52, 211, 153, 0.5);
+    box-shadow:
+      inset 0 3px 8px rgba(0, 0, 0, 0.2),
+      0 0 0 3px rgba(52, 211, 153, 0.12);
   }
-  
-  /* Botão de Vidro Escuro (Para submit primário no tema claro) */
-  .glass-button-dark {
-    @apply bg-zinc-800/80 backdrop-blur-lg border border-zinc-600/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),_0_8px_20px_rgba(0,0,0,0.2)] text-white hover:bg-zinc-800 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),_0_12px_25px_rgba(0,0,0,0.3)] active:translate-y-[2px] transition-all duration-300 font-medium;
+
+  /* ── Botão Primário (Luz em gota) ──── */
+  .btn-orvalho {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.3) 0%, rgba(16, 185, 129, 0.2) 100%);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(240, 249, 255, 0.2),
+      0 8px 24px rgba(6, 78, 59, 0.4),
+      0 0 0 0 rgba(52, 211, 153, 0);
+    color: #dcfce7;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-orvalho:hover:not(:disabled) {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.4) 0%, rgba(16, 185, 129, 0.3) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(240, 249, 255, 0.25),
+      0 12px 32px rgba(6, 78, 59, 0.5),
+      0 0 20px rgba(52, 211, 153, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .btn-orvalho:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 1px 0 rgba(240, 249, 255, 0.15),
+      0 4px 12px rgba(6, 78, 59, 0.3);
+  }
+
+  .btn-orvalho:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* ── Botão Secundário (Sutil) ──── */
+  .btn-orvalho-ghost {
+    background: rgba(220, 252, 231, 0.06);
+    border: 1px solid rgba(220, 252, 231, 0.1);
+    color: rgba(220, 252, 231, 0.7);
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .btn-orvalho-ghost:hover:not(:disabled) {
+    background: rgba(220, 252, 231, 0.1);
+    border-color: rgba(220, 252, 231, 0.2);
+    color: #dcfce7;
+  }
+
+  /* ── Pill de Categoria ──── */
+  .pill-orvalho {
+    background: rgba(6, 78, 59, 0.3);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    color: rgba(220, 252, 231, 0.7);
+    transition: all 0.3s ease;
+  }
+
+  .pill-orvalho-active {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.35) 0%, rgba(16, 185, 129, 0.25) 100%);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    color: #dcfce7;
+    box-shadow:
+      inset 0 1px 0 rgba(240, 249, 255, 0.2),
+      0 4px 16px rgba(52, 211, 153, 0.25);
+  }
+
+  /* ── Botão Flutuante Gota ──── */
+  .fab-drop {
+    background: linear-gradient(160deg, #10b981 0%, #065f46 100%);
+    box-shadow:
+      0 12px 32px rgba(6, 78, 59, 0.6),
+      0 4px 12px rgba(52, 211, 153, 0.3),
+      inset 0 1px 0 rgba(240, 249, 255, 0.3);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .fab-drop:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:
+      0 20px 48px rgba(6, 78, 59, 0.7),
+      0 8px 20px rgba(52, 211, 153, 0.4),
+      inset 0 1px 0 rgba(240, 249, 255, 0.35);
+  }
+
+  /* ── Card "Gota do Dia" ──── */
+  .card-gota {
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.4) 0%, rgba(5, 46, 22, 0.5) 100%);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    box-shadow:
+      inset 0 1px 0 rgba(240, 249, 255, 0.08),
+      0 24px 64px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ── Scrollbar ──── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(52, 211, 153, 0.3);
+    border-radius: 2px;
   }
 }

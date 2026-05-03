@@ -1,0 +1,28 @@
+# Dependências
+node_modules/
+dist/
+
+# Variáveis de ambiente e segredos
+.env
+.env.local
+.env.production
+
+# Credenciais OAuth e tokens
+credentials.json
+token.json
+
+# Cache do Vite
+.vite/
+.vite-cache/
+
+# Python
+__pycache__/
+*.pyc
+
+# Arquivos temporários
+.tmp/
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

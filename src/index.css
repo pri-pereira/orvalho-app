@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* Fundo bege/creme clarinho como a referência */
+    @apply bg-[#f0eee9] text-zinc-800 antialiased selection:bg-purple-200 overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  /* Painel de Vidro Base (Containers grandes) */
+  .glass-panel {
+    @apply bg-white/40 backdrop-blur-xl border border-white/60 shadow-[0_12px_40px_rgba(0,0,0,0.05)];
+  }
+
+  /* Input Cavado (Inner Shadow simulando buraco no vidro) */
+  .glass-input {
+    @apply bg-white/30 backdrop-blur-md border border-white/50 shadow-[inset_0_3px_6px_rgba(0,0,0,0.04),_0_1px_2px_rgba(255,255,255,0.9)] placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-purple-400/50;
+  }
+
+  /* Botão de Vidro Neutro (Branco translúcido) */
+  .glass-button {
+    @apply bg-white/50 backdrop-blur-lg border border-white/80 shadow-[inset_0_2px_3px_rgba(255,255,255,0.9),_0_8px_16px_rgba(0,0,0,0.06)] hover:bg-white/70 hover:shadow-[inset_0_2px_3px_rgba(255,255,255,0.9),_0_12px_20px_rgba(0,0,0,0.08)] active:translate-y-[2px] active:shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),_0_4px_8px_rgba(0,0,0,0.05)] transition-all duration-300 font-medium text-zinc-700;
+  }
+
+  /* Botão de Vidro Roxo Neon */
+  .glass-button-purple {
+    @apply bg-purple-500/20 backdrop-blur-xl border border-purple-200/50 shadow-[inset_0_2px_4px_rgba(255,255,255,0.5),_0_10px_25px_rgba(168,85,247,0.3)] text-purple-700 hover:bg-purple-500/30 hover:shadow-[inset_0_2px_4px_rgba(255,255,255,0.6),_0_14px_30px_rgba(168,85,247,0.4)] active:translate-y-[2px] active:shadow-[inset_0_1px_2px_rgba(255,255,255,0.4),_0_5px_10px_rgba(168,85,247,0.2)] transition-all duration-300 font-semibold;
+  }
+
+  /* Botão de Vidro Ciano/Teal Neon */
+  .glass-button-teal {
+    @apply bg-teal-400/20 backdrop-blur-xl border border-teal-200/60 shadow-[inset_0_2px_4px_rgba(255,255,255,0.7),_0_10px_25px_rgba(45,212,191,0.25)] text-teal-800 hover:bg-teal-400/30 hover:shadow-[inset_0_2px_4px_rgba(255,255,255,0.8),_0_14px_30px_rgba(45,212,191,0.35)] active:translate-y-[2px] active:shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),_0_5px_10px_rgba(45,212,191,0.2)] transition-all duration-300 font-semibold;
+  }
+  
+  /* Botão de Vidro Escuro (Para submit primário no tema claro) */
+  .glass-button-dark {
+    @apply bg-zinc-800/80 backdrop-blur-lg border border-zinc-600/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),_0_8px_20px_rgba(0,0,0,0.2)] text-white hover:bg-zinc-800 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),_0_12px_25px_rgba(0,0,0,0.3)] active:translate-y-[2px] transition-all duration-300 font-medium;
+  }
+}
